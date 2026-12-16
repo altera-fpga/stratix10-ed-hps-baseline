@@ -1,0 +1,64 @@
+header:
+  version: 17
+  includes:
+    - kas/machine.yml
+    - kas/bsp.yml
+
+repos:
+  bitbake:
+    url: https://github.com/openembedded/bitbake.git
+    branch: "2.20"
+    commit: 7f7ae8cd58993a389adbd130b07ea5de8415d2f9
+    layers:
+      .: disabled
+  openembedded-core:
+    url: https://github.com/openembedded/openembedded-core.git
+    branch: blacksail
+    commit: 28fa337f9075c8f991441e713cbf5a56d66737af
+    layers:
+      meta:
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    branch: blacksail
+    commit: c5b4882e75c926e44e141efcdb7e3f75945389ab
+    layers:
+      meta-poky:
+      meta-yocto-bsp:
+  meta-openembedded:
+    url: https://github.com/openembedded/meta-openembedded
+    branch: blacksail
+    commit: a0413b03fe80a66a454e5364768d36cd1fdbeb7e
+    layers:
+      meta-oe:
+      meta-python:
+      meta-networking:
+  meta-clang:
+    url: https://github.com/kraj/meta-clang.git
+    branch: master
+    commit: 555882484074bbc97f3bd2e6ced7c34f1ad548f8
+  meta-altera-fpga:
+    url: https://github.com/altera-fpga/meta-altera-fpga.git
+    tag: rel_blacksail_26.12.01_pr
+    layers:
+      meta-altera-bsp:
+      meta-altera-platform:
+  meta-custom:
+    path: meta-custom
+
+local_conf_header:
+  boot-source: |
+    SSBL_BOOT_SOURCE ?= "mmc0"
+    KERNEL_BOOTARGS_SD_MMC ?= ""
+
+  device-tree: |
+    CUSTOM_UBOOT_DEVICE_TREE = "0"
+    CUSTOM_LINUX_DEVICE_TREE = "0"
+
+  # RBF file should be placed in meta-custom/recipes-fpga/fpga-bitstream/files/
+  fpga-bitstream: |
+    FPGA_ENABLE_CORE_PGM ?= "1"
+    FPGA_RBF_FILE ?= "baseline_hps_debug.core.rbf"
+
+  kernel-modules: |
+    KERNEL_MODULE_PROBECONF = "cfg80211"
+    module_conf_cfg80211 = "blacklist cfg80211"

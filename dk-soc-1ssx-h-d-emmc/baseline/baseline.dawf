@@ -1,0 +1,406 @@
+#Waivers updated by felixsie at 11/03/2026; Arrange waiver according to alphabelt in rule_id and group according to rule id
+
+::drc::add_waiver \
+	-description {BBD-60000 - Partial Reconfiguration or Reserved Core Input/Output Ports not Directly Registered} \
+	-rule_id {BBD-60000} \
+	-query_string {Port =~ 'soc_inst|pr_region_0'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-25*09:15:05} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {BBD-60001 - Partial Reconfiguration or Reserved Core Input Port(s) does not Drive a Register} \
+	-rule_id {BBD-60001} \
+	-query_string {Port =~ 'soc_inst|pr_region_0'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-25*09:30:08} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {CDC Bus Constructed with Unsynchronized Registers} \
+	-rule_id {CDC-50006} \
+	-query_string {"Source Nodes" =~ 'async_clock_crosser.clock_xer|in_data_buffer[*]' && "Synchronization Nodes" =~ 'async_clock_crosser.clock_xer|out_data_buffer[*]'} \
+	-stages {{Timing Signoff}} \
+	-tag {https://altera-corp.atlassian.net/browse/QS-24387} \
+	-timestamp {2025-07-02*10:43:25} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {CDC-50007 - CDC Bus Constructed with Multi-bit Synchronizer Chains with Insufficient Constraints
+High Severity: https://altera-corp.atlassian.net/browse/QS-400737} \
+	-rule_id {CDC-50007} \
+	-query_string {"Source Nodes" =~ 'soc_inst|pcie_0' && "Synchronization Nodes" =~ 'soc_inst|pcie_0' && "From Clock" == 'MAIN_CLOCK' && "To Clock" =~ 'soc_inst|pcie_0'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-31*14:51:30} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {CDC-50101 - Intra-Clock False Path Synchronizer} \
+	-rule_id {CDC-50101} \
+	-query_string {To =~ 'reset_synchronizer_int_chain[1]' && "From/To Clock" == 'MAIN_CLOCK'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-08-13*17:25:10} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {CLK-30028 - Invalid Generated Clock
+High Severity: https://altera-corp.atlassian.net/browse/QS-301412} \
+	-rule_id {CLK-30028} \
+	-query_string {Clock =~ 'soc_inst|pcie_0' && Target =~ 'soc_inst|pcie_0' && Reason =~ 'No paths exist between the clock target and its clock source.  Assuming zero source clock latency' && Location =~ 'pcie_s10_altera_xcvr_pcie_hip_native'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-31*15:09:37} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {FLP-40006 - Pipelining Registers That Might Be Recoverable} \
+	-rule_id {FLP-40006} \
+	-query_string {"Bus Name" =~ 'soc_inst|mm_interconnect_4|agent_pipeline_006|gen_inst'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-25*09:11:01} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {LNT-30010 - Nets Driving both Reset and Clock Enable Signals} \
+	-rule_id {LNT-30010} \
+	-query_string {Driver =~ 'soc_inst|hps_mge|mm_interconnect_0|alt_mge_phy' && "Synchronous Reset Signal" =~ 'soc_inst|hps_mge|mm_interconnect_0|alt_mge_phy' && "Clock Enable Signal" =~ 'soc_inst|hps_mge|mm_interconnect_0|alt_mge_phy'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-24*15:09:12} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {LNT-30023 - Reset Nets with Polarity Conflict} \
+	-rule_id {LNT-30023} \
+	-query_string {Driver =~ 'soc_inst|mm_interconnect_4|limiter_pipeline' && "Non-Inverted Signal" =~ 'soc_inst|mm_interconnect_4|crosser' && "Inverted Signal" =~ 'soc_inst|mm_interconnect_4|crosser'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-25*09:09:33} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RDC-50003 - Multiple Asynchronous Reset Synchronizers in the Same Clock Domain} \
+	-rule_id {RDC-50003} \
+	-query_string {"Reset Clock Domain" == 'MAIN_CLOCK' && "Reset Chain Register Heads" =~ 'soc_inst|jtg_mst|f2sdram_m_0|altera_jtag_avalon_master_inst|rst_controller' && "Reset Sources" =~ 'soc_inst|user_rst_clkgate_0|altera_s10_user_rst_clkgate_inst|lsm_gpo_out_user_reset~internal_clock.reg'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-24*14:56:53} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RDC-50003 - Multiple Asynchronous Reset Synchronizers in the Same Clock Domain} \
+	-rule_id {RDC-50003} \
+	-query_string {"Reset Clock Domain" == 'MAIN_CLOCK' && "Reset Chain Register Heads" =~ 'sys_rst_inst|reset_synchronizer_int_chain' && "Reset Sources" =~ 'soc_inst|user_rst_clkgate'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-30*11:25:15} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RDC-50003 - Multiple Asynchronous Reset Synchronizers in the Same Clock Domain} \
+	-rule_id {RDC-50003} \
+	-query_string {"Reset Clock Domain" =~ 'hps_emac' && "Reset Chain Register Heads" =~ 'soc_inst|hps_mge|hps_to_mge_gmii_adapter' && "Reset Sources" =~ 'soc_inst|s10_hps|altera_stratix10_hps_inst|fpga_interfaces|peripheral_ema'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-24*15:00:53} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RDC-50003 - Multiple Asynchronous Reset Synchronizers in the Same Clock Domain} \
+	-rule_id {RDC-50003} \
+	-query_string {"Reset Clock Domain" =~ 'soc_inst|pcie_0|pcie_s10|altera_pcie_s10_hip_avmm_bridge_inst' && "Reset Chain Register Heads" =~ 'soc_inst|rst_controller|alt_rst_sync_uq1|altera_reset_synchronizer_int_chain[1]   soc_inst|pcie_0|pcie_s10|altera_pcie_s10_hip_avmm_bridge_inst' && "Reset Sources" =~ 'soc_inst|user_rst_clkgate_0|altera_s10_user_rst_clkgate_inst|lsm_gpo_out_user_reset~internal_clock.reg'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-25*09:02:08} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RDC-50003 - Multiple Asynchronous Reset Synchronizers in the Same Clock Domain} \
+	-rule_id {RDC-50003} \
+	-query_string {"Reset Clock Domain" =~ 'soc_inst|pcie_0' && "Reset Chain Register Heads" =~ 'soc_inst|rst_controller' && "Reset Sources" =~ 'sys_rst_inst|reset_synchronizer_int_chain_out'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-30*11:40:55} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RDC-50003 - Multiple Asynchronous Reset Synchronizers in the Same Clock Domain} \
+	-rule_id {RDC-50003} \
+	-query_string {"Reset Clock Domain" == 'PCS_CLOCK' && "Reset Chain Register Heads" =~ 'soc_inst|rst_controller_001|alt_rst_sync_uq1|altera_reset_synchronizer_int_chain' && "Reset Sources" =~ 'sys_rst_inst|reset_synchronizer_int_chain_out'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-30*11:09:38} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RDC-50003 - Multiple Asynchronous Reset Synchronizers in the Same Clock Domain} \
+	-rule_id {RDC-50003} \
+	-query_string {"Reset Clock Domain" == 'PCS_CLOCK' && "Reset Chain Register Heads" =~ 'soc_inst|rst_controller_002|alt_rst_sync_uq1|altera_reset_synchronizer_int_chain' && "Reset Sources" =~ 'sys_rst_inst|reset_synchronizer_int_chain_out'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-30*11:40:07} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RES-50010 - Reset Synchronizer Chains with Constant Output
+Low Severity: https://altera-corp.atlassian.net/browse/EIP-307} \
+	-rule_id {RES-50010} \
+	-query_string {"Reset Chain Head" =~ 'sysid_control_slave_translator|av_readdata' && "Reset Source" =~ 'r_sync_rst' && "From Clock" == 'MAIN_CLOCK' && "To Clock" == 'MAIN_CLOCK'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2025-09-11*14:32:17} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RES-50010 - Reset Synchronizer Chains with Constant Output
+Low Severity: https://altera-corp.atlassian.net/browse/EIP-307} \
+	-rule_id {RES-50010} \
+	-query_string {"Reset Chain Head" =~ 'pr_sysid_pr_region_0_0_control_slave_translator|av_readdata' && "Reset Source" =~ 'r_sync_rst' && "From Clock" == 'MAIN_CLOCK' && "To Clock" == 'MAIN_CLOCK'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2025-09-12*12:14:36} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RES-50101 - Intra-Clock False Path Reset Synchronizer} \
+	-rule_id {RES-50101} \
+	-query_string {From =~ 'soc_inst|rst_controller_002' && To =~ 'soc_inst|pr_region_0' && "From/To Clock" == 'MAIN_CLOCK'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-25*09:34:11} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {RES-50101 - Intra-Clock False Path Reset Synchronizer} \
+	-rule_id {RES-50101} \
+	-query_string {From =~ 'sys_rst_inst|reset_synchronizer_int_chain_out' && To =~ 'alt_rst_sync_uq1|altera_reset_synchronizer_int_chain' && "From/To Clock" == 'MAIN_CLOCK'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-30*11:04:35} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive MGE PHY1 native XCVR IP SDC constraints that have no valid targets in this design configuration. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason == 'Exception is invalid (covers no paths)' && Location =~ 'alt_mge_phy_1_altera_xcvr_native_s10_htile'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive MGE PHY2 native XCVR IP SDC constraints that have no valid targets in this design configuration. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason == 'Exception is invalid (covers no paths)' && Location =~ 'alt_mge_phy_2_altera_xcvr_native_s10_htile'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive MGE GMII PCS IP SDC constraints that have no valid targets in this design configuration. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason == 'Exception is invalid (covers no paths)' && Location =~ 'alt_mge_phy_gmii_pcs.sdc'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive MGE GMII PCS IP SDC constraints that are fully overridden by other timing constraints. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason == 'Exception is fully overridden' && Location =~ 'alt_mge_phy_gmii_pcs.sdc'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive XCVR reset IP SDC false path constraints that are fully overridden by other timing constraints. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason == 'Exception is fully overridden' && Location =~ 'alt_xcvr_reset_s10.sdc'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive reset controller IP SDC min/max delay constraints that are fully overridden by design constraints. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason == 'Exception is fully overridden' && Location =~ 'altera_reset_controller.sdc'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive S10 user reset clkgate IP SDC clock group that has no valid targets in this design configuration. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason == 'Exception is invalid (covers no paths)' && Location =~ 'altera_s10_user_rst_clkgate_s10.sdc'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive EMIF HPS IP SDC false path constraints that have no valid targets in this design configuration. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason == 'Exception is invalid (covers no paths)' && Location =~ 'emif_hps_altera_emif_arch'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive FPGA MGE SDC clock groups that have no valid targets in this design configuration. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Location =~ 'fpga_mge.sdc' && Reason == 'Exception is invalid (covers no paths)'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2025-04-16*14:47:13} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive HPS-to-MGE GMII adapter SDC false path that has no valid targets in this design configuration. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Location =~ 'hps_to_mge_gmii_adapter.sdc' && Reason == 'Exception is invalid (covers no paths)'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-24*14:34:24} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive S10 HPS interface generator SDC exceptions that contain errors and will not be analyzed. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason =~ 'Exception contains errors' && Location =~ 's10_hps_altera_stratix10_interface_generator'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {VDS: Waive S10 HPS interface generator SDC assignments that contain errors and will not be analyzed. reason: QS-605100} \
+	-rule_id {TMC-20025} \
+	-query_string {Reason =~ 'Assignment contains errors' && Location =~ 's10_hps_altera_stratix10_interface_generator'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-10-02*13:00:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {TMC-20026 - Empty Collection Due To Unmatched Filter} \
+	-rule_id {TMC-20026} \
+	-query_string {Location =~ 's10_hps_altera_stratix10_interface_generator'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-24*14:43:33} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {TMC-20026 - Empty Collection Due To Unmatched Filter} \
+	-rule_id {TMC-20026} \
+	-query_string {Location =~ 'ghrd_timing.sdc'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-24*14:43:51} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {TMC-20603 - Registers with High Immediate Fan-Out Span} \
+	-rule_id {TMC-20603} \
+	-query_string {"Register Name" =~ 'sys_rst_inst|reset_synchronizer_int_chain_out'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-30*11:10:45} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {TMC-20604 - Registers with High Timing Path Endpoint Span} \
+	-rule_id {TMC-20604} \
+	-query_string {"Register Name" =~ 'soc_inst|mm_interconnect_3|frz_bdg_0_slv_bridge_to_sr_agent_rsp_fifo'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-25*09:32:16} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {TMC-20604 - Registers with High Timing Path Endpoint Span} \
+	-rule_id {TMC-20604} \
+	-query_string {"Register Name" =~ 'soc_inst|mm_interconnect_3|frz_bdg_0_slv_bridge_to_sr_burst_adapter'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-25*09:32:57} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {TMC-20604 - Registers with High Timing Path Endpoint Span} \
+	-rule_id {TMC-20604} \
+	-query_string {"Register Name" =~ 'soc_inst|mm_interconnect_3|frz_bdg_0_slv_bridge_to_sr_translator'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2026-06-29*10:21:00} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {TMC-20604 - Registers with High Timing Path Endpoint Span} \
+	-rule_id {TMC-20604} \
+	-query_string {"Register Name" =~ 'sys_rst_inst|reset_synchronizer_int_chain_out'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-30*11:11:15} \
+	-owner {user} \
+	-no_warn
+
+::drc::add_waiver \
+	-description {TMC-30041 - Constraint with Invalid Clock Reference
+High Severity: https://altera-corp.atlassian.net/browse/QS-7157} \
+	-rule_id {TMC-30041} \
+	-query_string {Clock =~ 'hps_emac' && "Creation Location" =~ 's10_hps_altera_stratix10_interface_generator' && "Usage Location" =~ 's10_hps_altera_stratix10_interface_generator' && "Usage Command" =~ 'set_false_path'} \
+	-stages {{Timing Signoff}} \
+	-tag {} \
+	-timestamp {2024-07-31*15:05:46} \
+	-owner {user} \
+	-no_warn

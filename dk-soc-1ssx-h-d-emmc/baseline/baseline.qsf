@@ -1,0 +1,451 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2026  Altera Corporation. All rights reserved.
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, the Altera Quartus Prime License Agreement,
+# the Altera IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Altera and sold by Altera or its authorized distributors.  Please
+# refer to the Altera Software License Subscription Agreements 
+# on the Quartus Prime software download page.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 26.3.0 Internal Build 79 08/26/2026 SC Pro Edition
+# Date created = 12:31:09  September 04, 2026
+#
+# -------------------------------------------------------------------------- #
+set_global_assignment -name TOP_LEVEL_ENTITY ghrd_s10_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 26.3.0
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "12:31:09  SEPTEMBER 04, 2026"
+set_global_assignment -name LAST_QUARTUS_VERSION "26.3.0 Pro Edition"
+set_global_assignment -name FAMILY "Stratix 10"
+set_global_assignment -name DEVICE 1SX280HU2F50E1VGAS
+#set_global_assignment -name VERILOG_FILE custom_ip/edge_detect/edge_detector.v                  # No Edge detector IP in design
+set_global_assignment -name IP_SEARCH_PATHS "custom_ip/**/*;altera_custom_ip/**/*"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name PRESERVE_UNUSED_XCVR_CHANNEL ON
+set_global_assignment -name DISABLE_REGISTER_POWER_UP_INITIALIZATION ON
+set_global_assignment -name HPS_DAP_NO_CERTIFICATE on
+set_global_assignment -name DEVICE_INITIALIZATION_CLOCK OSC_CLK_1_125MHZ
+set_global_assignment -name INI_VARS "hps_dump_handoff_data=on"
+set_global_assignment -name USE_HPS_COLD_RESET SDM_IO12
+set_global_assignment -name HPS_INITIALIZATION "HPS FIRST"
+set_global_assignment -name HPS_DAP_SPLIT_MODE "SDM PINS"
+set_global_assignment -name VID_OPERATION_MODE "PMBUS MASTER"
+set_global_assignment -name USE_PWRMGT_SCL SDM_IO0
+set_global_assignment -name USE_PWRMGT_SDA SDM_IO16
+set_global_assignment -name PWRMGT_BUS_SPEED_MODE "400 KHZ"
+set_global_assignment -name PWRMGT_PAGE_COMMAND_ENABLE ON
+set_global_assignment -name PWRMGT_SLAVE_DEVICE_TYPE OTHER
+set_global_assignment -name PWRMGT_SLAVE_DEVICE0_ADDRESS 47
+set_global_assignment -name PWRMGT_SLAVE_DEVICE1_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE2_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE3_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE4_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE5_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE6_ADDRESS 00
+set_global_assignment -name PWRMGT_SLAVE_DEVICE7_ADDRESS 00
+set_global_assignment -name PWRMGT_VOLTAGE_OUTPUT_FORMAT "AUTO DISCOVERY"
+set_global_assignment -name PWRMGT_TRANSLATED_VOLTAGE_VALUE_UNIT VOLTS
+set_global_assignment -name USE_CHECKSUM_AS_USERCODE OFF
+set_location_assignment PIN_AW10 -to fpga_clk_100
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_clk_100
+set_location_assignment PIN_BC15 -to fpga_reset_n
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_reset_n
+set_location_assignment PIN_A24 -to fpga_led_pio[0]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_led_pio[0]
+set_location_assignment PIN_F22 -to fpga_led_pio[1]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_led_pio[1]
+set_location_assignment PIN_B24 -to fpga_led_pio[2]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_led_pio[2]
+set_location_assignment PIN_E22 -to fpga_led_pio[3]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_led_pio[3]
+set_location_assignment PIN_B23 -to fpga_dipsw_pio[0]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_dipsw_pio[0]
+set_location_assignment PIN_C23 -to fpga_dipsw_pio[1]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_dipsw_pio[1]
+set_location_assignment PIN_E23 -to fpga_dipsw_pio[2]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_dipsw_pio[2]
+set_location_assignment PIN_E24 -to fpga_dipsw_pio[3]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_dipsw_pio[3]
+set_location_assignment PIN_A26 -to fpga_button_pio[0]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_button_pio[0]
+set_location_assignment PIN_A25 -to fpga_button_pio[1]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_button_pio[1]
+set_location_assignment PIN_D23 -to fpga_button_pio[2]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_button_pio[2]
+set_location_assignment PIN_D24 -to fpga_button_pio[3]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to fpga_button_pio[3]
+set_location_assignment PIN_V9 -to enet_refclk
+set_instance_assignment -name IO_STANDARD LVDS -to enet_refclk
+set_location_assignment PIN_J7 -to emac1_sgmii_rxp
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to emac1_sgmii_rxp
+set_location_assignment PIN_H1 -to emac1_sgmii_txp
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to emac1_sgmii_txp
+set_location_assignment PIN_AV18 -to emac1_mdc
+set_instance_assignment -name IO_STANDARD "1.8 V" -to emac1_mdc
+set_location_assignment PIN_AW16 -to emac1_mdio
+set_instance_assignment -name IO_STANDARD "1.8 V" -to emac1_mdio
+set_location_assignment PIN_BH12 -to emac1_phy_irq
+set_instance_assignment -name IO_STANDARD "1.8 V" -to emac1_phy_irq
+set_location_assignment PIN_BB13 -to emac1_phy_rst_n
+set_instance_assignment -name IO_STANDARD "1.8 V" -to emac1_phy_rst_n
+set_location_assignment PIN_F5 -to emac2_sgmii_rxp
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to emac2_sgmii_rxp
+set_location_assignment PIN_J3 -to emac2_sgmii_txp
+set_instance_assignment -name IO_STANDARD "HIGH SPEED DIFFERENTIAL I/O" -to emac2_sgmii_txp
+set_location_assignment PIN_AY18 -to emac2_mdc
+set_instance_assignment -name IO_STANDARD "1.8 V" -to emac2_mdc
+set_location_assignment PIN_AW18 -to emac2_mdio
+set_instance_assignment -name IO_STANDARD "1.8 V" -to emac2_mdio
+set_location_assignment PIN_AV17 -to emac2_phy_irq
+set_instance_assignment -name IO_STANDARD "1.8 V" -to emac2_phy_irq
+set_location_assignment PIN_AV16 -to emac2_phy_rst_n
+set_instance_assignment -name IO_STANDARD "1.8 V" -to emac2_phy_rst_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to fpga_led_pio
+set_instance_assignment -name SLEW_RATE 0 -to fpga_led_pio
+set_instance_assignment -name INPUT_TERMINATION DIFFERENTIAL -to enet_refclk
+set_location_assignment PIN_M35 -to emif_hps_pll_ref_clk
+set_location_assignment PIN_P34 -to emif_hps_oct_oct_rzqin
+set_location_assignment PIN_K38 -to emif_hps_mem_mem_a[0]
+set_location_assignment PIN_L37 -to emif_hps_mem_mem_a[1]
+set_location_assignment PIN_M37 -to emif_hps_mem_mem_a[2]
+set_location_assignment PIN_M38 -to emif_hps_mem_mem_a[3]
+set_location_assignment PIN_J39 -to emif_hps_mem_mem_a[4]
+set_location_assignment PIN_J38 -to emif_hps_mem_mem_a[5]
+set_location_assignment PIN_K39 -to emif_hps_mem_mem_a[6]
+set_location_assignment PIN_L39 -to emif_hps_mem_mem_a[7]
+set_location_assignment PIN_P37 -to emif_hps_mem_mem_a[8]
+set_location_assignment PIN_R37 -to emif_hps_mem_mem_a[9]
+set_location_assignment PIN_N37 -to emif_hps_mem_mem_a[10]
+set_location_assignment PIN_P38 -to emif_hps_mem_mem_a[11]
+set_location_assignment PIN_P35 -to emif_hps_mem_mem_a[12]
+set_location_assignment PIN_K36 -to emif_hps_mem_mem_a[13]
+set_location_assignment PIN_K37 -to emif_hps_mem_mem_a[14]
+set_location_assignment PIN_N36 -to emif_hps_mem_mem_a[15]
+set_location_assignment PIN_P36 -to emif_hps_mem_mem_a[16]
+set_location_assignment PIN_H38 -to emif_hps_mem_mem_act_n[0]
+set_location_assignment PIN_A38 -to emif_hps_mem_mem_alert_n[0]
+set_location_assignment PIN_L36 -to emif_hps_mem_mem_ba[0]
+set_location_assignment PIN_T35 -to emif_hps_mem_mem_ba[1]
+set_location_assignment PIN_R36 -to emif_hps_mem_mem_bg[0]
+set_location_assignment PIN_F39 -to emif_hps_mem_mem_ck[0]
+set_location_assignment PIN_G39 -to emif_hps_mem_mem_ck_n[0]
+set_location_assignment PIN_L40 -to emif_hps_mem_mem_cke[0]
+set_location_assignment PIN_G38 -to emif_hps_mem_mem_cs_n[0]
+set_location_assignment PIN_G40 -to emif_hps_mem_mem_odt[0]
+set_location_assignment PIN_H40 -to emif_hps_mem_mem_par[0]
+set_location_assignment PIN_E40 -to emif_hps_mem_mem_reset_n[0]
+set_location_assignment PIN_A36 -to emif_hps_mem_mem_dqs[0]
+set_location_assignment PIN_E36 -to emif_hps_mem_mem_dqs[1]
+set_location_assignment PIN_G33 -to emif_hps_mem_mem_dqs[2]
+set_location_assignment PIN_L32 -to emif_hps_mem_mem_dqs[3]
+set_location_assignment PIN_T26 -to emif_hps_mem_mem_dqs[4]
+set_location_assignment PIN_V28 -to emif_hps_mem_mem_dqs[5]
+set_location_assignment PIN_J26 -to emif_hps_mem_mem_dqs[6]
+set_location_assignment PIN_E26 -to emif_hps_mem_mem_dqs[7]
+set_location_assignment PIN_R32 -to emif_hps_mem_mem_dqs[8]
+set_location_assignment PIN_A35 -to emif_hps_mem_mem_dqs_n[0]
+set_location_assignment PIN_F36 -to emif_hps_mem_mem_dqs_n[1]
+set_location_assignment PIN_G34 -to emif_hps_mem_mem_dqs_n[2]
+set_location_assignment PIN_L31 -to emif_hps_mem_mem_dqs_n[3]
+set_location_assignment PIN_R27 -to emif_hps_mem_mem_dqs_n[4]
+set_location_assignment PIN_V27 -to emif_hps_mem_mem_dqs_n[5]
+set_location_assignment PIN_K26 -to emif_hps_mem_mem_dqs_n[6]
+set_location_assignment PIN_F26 -to emif_hps_mem_mem_dqs_n[7]
+set_location_assignment PIN_T32 -to emif_hps_mem_mem_dqs_n[8]
+set_location_assignment PIN_C36 -to emif_hps_mem_mem_dbi_n[0]
+set_location_assignment PIN_D39 -to emif_hps_mem_mem_dbi_n[1]
+set_location_assignment PIN_F34 -to emif_hps_mem_mem_dbi_n[2]
+set_location_assignment PIN_J34 -to emif_hps_mem_mem_dbi_n[3]
+set_location_assignment PIN_N25 -to emif_hps_mem_mem_dbi_n[4]
+set_location_assignment PIN_V30 -to emif_hps_mem_mem_dbi_n[5]
+set_location_assignment PIN_L26 -to emif_hps_mem_mem_dbi_n[6]
+set_location_assignment PIN_E27 -to emif_hps_mem_mem_dbi_n[7]
+set_location_assignment PIN_U34 -to emif_hps_mem_mem_dbi_n[8]
+set_location_assignment PIN_A37 -to emif_hps_mem_mem_dq[0]
+set_location_assignment PIN_B35 -to emif_hps_mem_mem_dq[1]
+set_location_assignment PIN_D36 -to emif_hps_mem_mem_dq[2]
+set_location_assignment PIN_B37 -to emif_hps_mem_mem_dq[3]
+set_location_assignment PIN_B38 -to emif_hps_mem_mem_dq[4]
+set_location_assignment PIN_C35 -to emif_hps_mem_mem_dq[5]
+set_location_assignment PIN_C38 -to emif_hps_mem_mem_dq[6]
+set_location_assignment PIN_C37 -to emif_hps_mem_mem_dq[7]
+set_location_assignment PIN_H37 -to emif_hps_mem_mem_dq[8]
+set_location_assignment PIN_E39 -to emif_hps_mem_mem_dq[9]
+set_location_assignment PIN_F37 -to emif_hps_mem_mem_dq[10]
+set_location_assignment PIN_E38 -to emif_hps_mem_mem_dq[11]
+set_location_assignment PIN_D38 -to emif_hps_mem_mem_dq[12]
+set_location_assignment PIN_D34 -to emif_hps_mem_mem_dq[13]
+set_location_assignment PIN_D35 -to emif_hps_mem_mem_dq[14]
+set_location_assignment PIN_E37 -to emif_hps_mem_mem_dq[15]
+set_location_assignment PIN_H33 -to emif_hps_mem_mem_dq[16]
+set_location_assignment PIN_E34 -to emif_hps_mem_mem_dq[17]
+set_location_assignment PIN_F35 -to emif_hps_mem_mem_dq[18]
+set_location_assignment PIN_J36 -to emif_hps_mem_mem_dq[19]
+set_location_assignment PIN_G35 -to emif_hps_mem_mem_dq[20]
+set_location_assignment PIN_J35 -to emif_hps_mem_mem_dq[21]
+set_location_assignment PIN_H35 -to emif_hps_mem_mem_dq[22]
+set_location_assignment PIN_H36 -to emif_hps_mem_mem_dq[23]
+set_location_assignment PIN_K33 -to emif_hps_mem_mem_dq[24]
+set_location_assignment PIN_K34 -to emif_hps_mem_mem_dq[25]
+set_location_assignment PIN_M33 -to emif_hps_mem_mem_dq[26]
+set_location_assignment PIN_N32 -to emif_hps_mem_mem_dq[27]
+set_location_assignment PIN_K32 -to emif_hps_mem_mem_dq[28]
+set_location_assignment PIN_N33 -to emif_hps_mem_mem_dq[29]
+set_location_assignment PIN_N31 -to emif_hps_mem_mem_dq[30]
+set_location_assignment PIN_M34 -to emif_hps_mem_mem_dq[31]
+set_location_assignment PIN_U25 -to emif_hps_mem_mem_dq[32]
+set_location_assignment PIN_T25 -to emif_hps_mem_mem_dq[33]
+set_location_assignment PIN_P25 -to emif_hps_mem_mem_dq[34]
+set_location_assignment PIN_N27 -to emif_hps_mem_mem_dq[35]
+set_location_assignment PIN_L25 -to emif_hps_mem_mem_dq[36]
+set_location_assignment PIN_R26 -to emif_hps_mem_mem_dq[37]
+set_location_assignment PIN_P26 -to emif_hps_mem_mem_dq[38]
+set_location_assignment PIN_M25 -to emif_hps_mem_mem_dq[39]
+set_location_assignment PIN_U30 -to emif_hps_mem_mem_dq[40]
+set_location_assignment PIN_T30 -to emif_hps_mem_mem_dq[41]
+set_location_assignment PIN_T29 -to emif_hps_mem_mem_dq[42]
+set_location_assignment PIN_U28 -to emif_hps_mem_mem_dq[43]
+set_location_assignment PIN_V25 -to emif_hps_mem_mem_dq[44]
+set_location_assignment PIN_U27 -to emif_hps_mem_mem_dq[45]
+set_location_assignment PIN_V26 -to emif_hps_mem_mem_dq[46]
+set_location_assignment PIN_U29 -to emif_hps_mem_mem_dq[47]
+set_location_assignment PIN_M27 -to emif_hps_mem_mem_dq[48]
+set_location_assignment PIN_L27 -to emif_hps_mem_mem_dq[49]
+set_location_assignment PIN_G25 -to emif_hps_mem_mem_dq[50]
+set_location_assignment PIN_H25 -to emif_hps_mem_mem_dq[51]
+set_location_assignment PIN_H27 -to emif_hps_mem_mem_dq[52]
+set_location_assignment PIN_K27 -to emif_hps_mem_mem_dq[53]
+set_location_assignment PIN_H26 -to emif_hps_mem_mem_dq[54]
+set_location_assignment PIN_F25 -to emif_hps_mem_mem_dq[55]
+set_location_assignment PIN_G27 -to emif_hps_mem_mem_dq[56]
+set_location_assignment PIN_C27 -to emif_hps_mem_mem_dq[57]
+set_location_assignment PIN_B27 -to emif_hps_mem_mem_dq[58]
+set_location_assignment PIN_F27 -to emif_hps_mem_mem_dq[59]
+set_location_assignment PIN_C26 -to emif_hps_mem_mem_dq[60]
+set_location_assignment PIN_B25 -to emif_hps_mem_mem_dq[61]
+set_location_assignment PIN_D26 -to emif_hps_mem_mem_dq[62]
+set_location_assignment PIN_D25 -to emif_hps_mem_mem_dq[63]
+set_location_assignment PIN_T34 -to emif_hps_mem_mem_dq[64]
+set_location_assignment PIN_R31 -to emif_hps_mem_mem_dq[65]
+set_location_assignment PIN_U33 -to emif_hps_mem_mem_dq[66]
+set_location_assignment PIN_T31 -to emif_hps_mem_mem_dq[67]
+set_location_assignment PIN_R34 -to emif_hps_mem_mem_dq[68]
+set_location_assignment PIN_U32 -to emif_hps_mem_mem_dq[69]
+set_location_assignment PIN_V32 -to emif_hps_mem_mem_dq[70]
+set_location_assignment PIN_P33 -to emif_hps_mem_mem_dq[71]
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_ref_clk
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_CMD
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_CCLK
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_CMD
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_CMD
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_CCLK
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_CCLK
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_sdmmc_CMD
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_D0
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_D0
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_sdmmc_D0
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_D0
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_D1
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_D1
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_sdmmc_D1
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_D1
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_D2
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_D2
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_sdmmc_D2
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_D2
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_D3
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_D3
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_sdmmc_D3
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_D3
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_D4
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_D4
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_sdmmc_D4
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_D4
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_D5
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_D5
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_sdmmc_D5
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_D5
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_D6
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_D6
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_sdmmc_D6
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_D6
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_sdmmc_D7
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_sdmmc_D7
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_sdmmc_D7
+set_instance_assignment -name SLEW_RATE 1 -to hps_sdmmc_D7
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_TX_CLK
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_TX_CTL
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_RX_CLK
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_RX_CTL
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_emac2_TX_CLK
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TX_CTL
+set_instance_assignment -name SLEW_RATE 1 -to hps_emac2_TX_CLK
+set_instance_assignment -name SLEW_RATE 1 -to hps_emac2_TX_CTL
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_emac2_RX_CLK
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_emac2_RX_CTL
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_RXD0
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_TXD0
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD0
+set_instance_assignment -name SLEW_RATE 1 -to hps_emac2_TXD0
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_emac2_RXD0
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_RXD1
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_TXD1
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD1
+set_instance_assignment -name SLEW_RATE 1 -to hps_emac2_TXD1
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_emac2_RXD1
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_RXD2
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_TXD2
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD2
+set_instance_assignment -name SLEW_RATE 1 -to hps_emac2_TXD2
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_emac2_RXD2
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_RXD3
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_TXD3
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to hps_emac2_TXD3
+set_instance_assignment -name SLEW_RATE 1 -to hps_emac2_TXD3
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_emac2_RXD3
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_MDIO
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_emac2_MDC
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_emac2_MDIO
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_emac2_MDC
+set_instance_assignment -name SLEW_RATE 1 -to hps_emac2_MDIO
+set_instance_assignment -name SLEW_RATE 1 -to hps_emac2_MDC
+set_instance_assignment -name AUTO_OPEN_DRAIN_PINS ON -to hps_emac2_MDIO
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_emac2_MDIO
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_uart0_TX
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_uart0_RX
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_uart0_TX
+set_instance_assignment -name SLEW_RATE 1 -to hps_uart0_TX
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_uart0_RX
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_i2c1_SDA
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_i2c1_SCL
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_i2c1_SDA
+set_instance_assignment -name SLEW_RATE 1 -to hps_i2c1_SDA
+set_instance_assignment -name CURRENT_STRENGTH_NEW 4MA -to hps_i2c1_SCL
+set_instance_assignment -name SLEW_RATE 1 -to hps_i2c1_SCL
+set_instance_assignment -name AUTO_OPEN_DRAIN_PINS ON -to hps_i2c1_SDA
+set_instance_assignment -name AUTO_OPEN_DRAIN_PINS ON -to hps_i2c1_SCL
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_i2c1_SDA
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_i2c1_SCL
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_gpio1_io0
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io0
+set_instance_assignment -name SLEW_RATE 1 -to hps_gpio1_io0
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_gpio1_io0
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_gpio1_io1
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io1
+set_instance_assignment -name SLEW_RATE 1 -to hps_gpio1_io1
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_gpio1_io1
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_gpio1_io4
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io4
+set_instance_assignment -name SLEW_RATE 1 -to hps_gpio1_io4
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_gpio1_io4
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_gpio1_io5
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io5
+set_instance_assignment -name SLEW_RATE 1 -to hps_gpio1_io5
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_gpio1_io5
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_gpio1_io10
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io10
+set_instance_assignment -name SLEW_RATE 1 -to hps_gpio1_io10
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_gpio1_io10
+set_instance_assignment -name IO_STANDARD "1.8 V" -to hps_gpio1_io11
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to hps_gpio1_io11
+set_instance_assignment -name SLEW_RATE 1 -to hps_gpio1_io11
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to hps_gpio1_io11
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to emac1_mdio
+set_instance_assignment -name SLEW_RATE 1 -to emac1_mdio
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to emac1_mdc
+set_instance_assignment -name SLEW_RATE 1 -to emac1_mdc
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to emac1_phy_irq
+set_instance_assignment -name SLEW_RATE 1 -to emac1_phy_irq
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to emac1_phy_rst_n
+set_instance_assignment -name SLEW_RATE 1 -to emac1_phy_rst_n
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to emac2_mdio
+set_instance_assignment -name SLEW_RATE 1 -to emac2_mdio
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to emac2_mdc
+set_instance_assignment -name SLEW_RATE 1 -to emac2_mdc
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to emac2_phy_irq
+set_instance_assignment -name SLEW_RATE 1 -to emac2_phy_irq
+set_instance_assignment -name CURRENT_STRENGTH_NEW 2MA -to emac2_phy_rst_n
+set_instance_assignment -name SLEW_RATE 1 -to emac2_phy_rst_n
+set_instance_assignment -name PRESERVE_FANOUT_FREE_NODE ON -to *std_sync_no_cut|din_s1
+set_instance_assignment -name PRESERVE_FANOUT_FREE_NODE ON -to *alt_mge16_pcs_reset_synchronizer_chain
+set_instance_assignment -name PRESERVE_FANOUT_FREE_NODE ON -to *cntr_b_clock_crosser|out_data_buffer
+set_global_assignment -name PROMOTE_WARNING_TO_ERROR 332148
+set_global_assignment -name PROMOTE_WARNING_TO_ERROR 12677
+set_global_assignment -name MESSAGE_DISABLE 19958
+
+
+# Variant IP source files
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/clk_100.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/emif_hps.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/enet_refclk.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/fpga_m2ocm_pb.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/mge_led_pio.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/mge_rcfg_pio.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/ocm.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/rst_in.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/s10_hps.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/src_prb_rst.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/sysid.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/qsys_top/ip/user_rst_clkgate_0.ip -tag "vds::qsys_top"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_jtg_mst/ip/f2sdram_m_0.ip -tag "vds::subsys_jtg_mst"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_jtg_mst/ip/f2sdram_m_1.ip -tag "vds::subsys_jtg_mst"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_jtg_mst/ip/f2sdram_m_2.ip -tag "vds::subsys_jtg_mst"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_jtg_mst/ip/fpga_m.ip -tag "vds::subsys_jtg_mst"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_jtg_mst/ip/hps_m.ip -tag "vds::subsys_jtg_mst"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_jtg_mst/ip/jtag_clk.ip -tag "vds::subsys_jtg_mst"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_jtg_mst/ip/jtag_rst_in.ip -tag "vds::subsys_jtg_mst"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/alt_mge_phy_1.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/alt_mge_phy_2.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/emac_splitter_1.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/emac_splitter_2.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/enet_iopll_0.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/hps_to_mge_gmii_adapter_1.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/hps_to_mge_gmii_adapter_2.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/mge_enet_refclk.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/mge_rcfg_0.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/mge_rcfg_rst.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/mge_rst_125M.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/pb_0.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/pb_mge_rcfg_0.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/subsys_mge_clock_tie_low.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/subsys_mge_clock_tie_low_001.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/subsys_mge_rst_controller.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/subsys_mge_rst_controller_001.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/xcvr_fpll_1G.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/xcvr_reset_1.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_mge/ip/xcvr_reset_2.ip -tag "vds::subsys_mge"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_periph/ip/ILC.ip -tag "vds::subsys_periph"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_periph/ip/button_pio.ip -tag "vds::subsys_periph"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_periph/ip/dipsw_pio.ip -tag "vds::subsys_periph"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_periph/ip/led_pio.ip -tag "vds::subsys_periph"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_periph/ip/pb_cpu_0.ip -tag "vds::subsys_periph"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_periph/ip/periph_clk.ip -tag "vds::subsys_periph"
+set_global_assignment -name VDS_IP_FILE src/vds/subsys_periph/ip/periph_rst_in.ip -tag "vds::subsys_periph"
+set_global_assignment -name VDS_FILE src/vds/qsys_top/qsys_top.vds -tag "vds::qsys_top"
+set_global_assignment -name VDS_FILE src/vds/subsys_jtg_mst/subsys_jtg_mst.vds -tag "vds::subsys_jtg_mst"
+set_global_assignment -name VDS_FILE src/vds/subsys_mge/subsys_mge.vds -tag "vds::subsys_mge"
+set_global_assignment -name VDS_FILE src/vds/subsys_periph/subsys_periph.vds -tag "vds::subsys_periph"
+
+# Variant RTL source files
+set_global_assignment -name SYSTEMVERILOG_FILE ghrd_s10_top.sv
+set_global_assignment -name VERILOG_FILE custom_ip/debounce/debounce.v
+set_global_assignment -name VERILOG_FILE custom_ip/reset_sync/reset_synchronizer.v
+
+
+# SDC files
+set_global_assignment -name SDC_FILE ghrd_timing.sdc
+set_global_assignment -name SDC_FILE fpga_mge.sdc
+
+
+# Design Assistant files
+set_global_assignment -name DESIGN_ASSISTANT_WAIVER_FILE baseline.dawf

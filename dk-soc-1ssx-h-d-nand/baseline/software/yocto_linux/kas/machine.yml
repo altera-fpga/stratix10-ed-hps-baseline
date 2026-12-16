@@ -1,0 +1,10 @@
+header:
+  version: 17
+
+local_conf_header:
+  machine: |
+    MACHINE = "stratix10"
+    LINUX_DTS_FILE = "socfpga_stratix10_socdk_nand.dts"
+    CUSTOM_LINUX_DTS_FILE = "baseline.dts"
+    UBOOT_DEFCONFIG = "socfpga_stratix10_nand_defconfig"
+    UBOOT_DEVICE_TREE = "socfpga_stratix10_socdk_nand.dtb"

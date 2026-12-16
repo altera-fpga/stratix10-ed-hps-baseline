@@ -5,7 +5,7 @@ This repository is part of the Baseline System Example Design, which provides a 
 
 Refer to the [HPS Baseline System Example Design User Guide: Stratix 10 SoC Development Kit](https://altera-fpga.github.io/latest/embedded-designs/stratix-10/sx/soc/gsrd/ug-gsrd-s10sx-soc/) for more information.
 
-This reference design demonstrating the following system integration between Hard Processor System (HPS) and FPGA IPs:
+These reference designs demonstrate the system integration between Hard Processor System (HPS) and FPGA IPs.
 ## Baseline feature
 This is applicable to all designs.
 - Hard Processor System enablement and configuration
@@ -30,17 +30,17 @@ This is applicable to all designs.
 ### Baseline
 This design boots from SD/MMC.
 ```bash
-make s10-htile-soc-devkit-oobe-baseline-all
+make dk-soc-1ssx-h-d-oobe-baseline-build
 ```
 ### NAND
 This design boots from NAND.
 ```bash
-make s10-htile-soc-devkit-nand-baseline-all
+make dk-soc-1ssx-h-d-nand-baseline-build
 ```
 ### EMMC
 This design boots from EMMC.
 ```bash
-make s10-htile-soc-devkit-emmc-baseline-all
+make dk-soc-1ssx-h-d-emmc-baseline-build
 ```
 
 ## Install location
